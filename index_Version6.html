@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JLF Sessions Recommender — On‑Prem (Auto-fetch)</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="logo">JLF <span class="accent">Recommender</span></div>
+      <small class="subtitle">Mobile-first: auto-fetch programme JSON → get session suggestions</small>
+    </header>
+
+    <section id="uploader" class="card">
+      <div style="display:flex;gap:8px;flex-direction:column">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="fetchApiBtn" class="btn primary">Fetch programme from JLF API (Jan 15–19)</button>
+          <button id="loadSample" class="btn">Load sample JSON</button>
+        </div>
+
+        <div style="margin-top:10px">
+          <label class="filelabel">
+            Or upload programme JSON (API response)
+            <input id="fileInput" type="file" accept=".json" />
+          </label>
+        </div>
+
+        <div class="hint">Or paste JSON into the textarea below</div>
+        <textarea id="jsonTextarea" placeholder="Paste programme JSON here" rows="8"></textarea>
+
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="loadButton" class="btn">Load Pasted/Uploaded JSON</button>
+        </div>
+        <div id="loadMsg" class="muted" style="margin-top:8px"></div>
+      </div>
+    </section>
+
+    <section id="wizard" class="card hidden">
+      <div class="progress">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+
+      <div id="slideContainer">
+        <!-- Slide 1: Interests -->
+        <div class="slide" data-slide="1">
+          <h2>1. Interests</h2>
+          <p class="muted">Choose main categories & sub-interests. Multi-select allowed.</p>
+
+          <div id="majorTags" class="chips"></div>
+
+          <div id="subInterestsWrap" class="muted" style="margin-top:10px"></div>
+
+          <div class="option-row" style="margin-top:12px">
+            <label><input type="checkbox" id="famousToggle" /> Boost famous personalities</label>
+          </div>
+
+          <div class="nav-row">
+            <div></div>
+            <button class="btn" id="next1">Next</button>
+          </div>
+        </div>
+
+        <!-- Slide 2: Days -->
+        <div class="slide hidden" data-slide="2">
+          <h2>2. Days attending</h2>
+          <p class="muted">Choose which festival day(s) you'll attend.</p>
+          <div id="daysList" class="chips" style="margin-top:10px"></div>
+
+          <div class="nav-row">
+            <button class="btn" id="back2">Back</button>
+            <button class="btn" id="next2">Next</button>
+          </div>
+        </div>
+
+        <!-- Slide 3: Sessions per day -->
+        <div class="slide hidden" data-slide="3">
+          <h2>3. Sessions per day</h2>
+          <div class="muted">Default 4. Increase or decrease.</div>
+          <div class="slider-row" style="margin-top:12px">
+            <input id="sessionsSlider" type="range" min="1" max="10" value="4" />
+            <div id="sessionsCount" class="big">4</div>
+          </div>
+
+          <div class="nav-row">
+            <button class="btn" id="back3">Back</button>
+            <button class="btn primary" id="submitBtn">Submit & Recommend</button>
+          </div>
+
+          <div id="loader" class="loader hidden">
+            <div class="loader-line"></div>
+            <div class="loader-line"></div>
+            <div class="loader-line"></div>
+          </div>
+        </div>
+
+        <!-- Slide 4: Results -->
+        <div class="slide hidden" data-slide="4">
+          <h2>4. Your recommended sessions</h2>
+          <div id="results"></div>
+
+          <div class="export-row">
+            <button class="btn" id="exportJson">Export JSON (simplified)</button>
+            <button class="btn" id="downloadIcs">Download ICS (not implemented)</button>
+          </div>
+
+          <div class="nav-row">
+            <button class="btn" id="restartBtn">Start Over</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer muted">
+      JLF Recommender — runs entirely on your browser. Auto-fetch merges 5 API responses (one per date).
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
